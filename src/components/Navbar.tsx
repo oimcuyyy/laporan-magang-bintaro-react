@@ -6,6 +6,7 @@ import { handleImageFallback } from '../utils/format';
 const NAV_ITEMS = [
   { id: 'biodata', label: 'Biodata Perusahaan' },
   { id: 'daily-activity', label: 'Daily Activity' },
+  { id: 'hasil-projek', label: 'Hasil Projek' },
   { id: 'dokumentasi', label: 'Dokumentasi' },
   { id: 'tentang-kami', label: 'Tentang Kami' },
 ] as const;

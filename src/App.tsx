@@ -21,6 +21,7 @@ import { PrintBanner } from './components/PrintBanner';
 import { HeroSection } from './components/HeroSection';
 import { CompanyProfileSection } from './components/CompanyProfileSection';
 import { DailyActivitySection } from './components/DailyActivitySection';
+import { ProjectShowcaseSection } from './components/ProjectShowcaseSection';
 import { DocumentationSection } from './components/DocumentationSection';
 import { TeamSection } from './components/TeamSection';
 import { Footer } from './components/Footer';
@@ -415,6 +416,11 @@ export function App() {
           }}
           onResetFilters={handleResetFilters}
           onSelectEntry={handleOpenEntryModal}
+        />
+
+        <ProjectShowcaseSection
+          siteImages={cloud.siteImages}
+          onOpenLightbox={handleOpenLightbox}
         />
 
         <DocumentationSection

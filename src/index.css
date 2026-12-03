@@ -1192,6 +1192,25 @@ html.is-intro-active body {
   border-bottom: 1px solid var(--border-default);
 }
 
+.section-alt {
+  background-color: var(--bg-subtle);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .section-header {
   margin-bottom: var(--space-8);
   max-width: 66ch;
@@ -2092,6 +2111,184 @@ html.is-intro-active body {
 .pagination-controls .chip-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* ==========================================================================
+   HASIL PROJEK SELAMA MAGANG (WEB LAPORAN PEGAWAI & PORTOFOLIO PENDAMPING)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.projects-grid > * {
+  min-width: 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.project-browser-frame {
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-subtle);
+}
+
+.project-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+}
+
+.project-browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.project-browser-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+}
+
+.project-browser-dots span:first-child {
+  background-color: #f87171;
+}
+
+.project-browser-dots span:nth-child(2) {
+  background-color: #fbbf24;
+}
+
+.project-browser-dots span:last-child {
+  background-color: #34d399;
+}
+
+.project-browser-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-preview-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.project-preview-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.project-card:hover .project-preview-trigger img {
+  transform: scale(1.015);
+}
+
+.project-card-body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+}
+
+.project-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.project-date {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.project-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.project-summary {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project-explain-box {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.project-points-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.project-points-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.project-check-icon {
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+.project-card-footer {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 /* ==========================================================================
@@ -3036,7 +3233,7 @@ html.is-intro-active body {
   }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 980px) {
   .nav-links,
   .site-header .nav-print-desktop {
     display: none;
@@ -3044,6 +3241,10 @@ html.is-intro-active body {
 
   .mobile-menu-btn {
     display: inline-flex;
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3683,6 +3884,36 @@ html.is-intro-active body {
   .activity-table tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  /* Hasil Projek Selama Magang (2 Kolom Print Rapi) */
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .project-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .project-card-body {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  .project-title {
+    font-size: 9.5pt !important;
+  }
+
+  .project-summary,
+  .project-points-list {
+    font-size: 7.8pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .project-explain-box {
+    padding: 6px 8px !important;
   }
 
   /* Dokumentasi Kegiatan (Compact 2-Column Photo Gallery) */

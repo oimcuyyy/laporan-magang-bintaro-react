@@ -50,6 +50,7 @@ Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal La
   - `Navbar.tsx` (menu atas & menu HP) & `HeroSection.tsx` (bagian pembuka).
   - `CompanyProfileSection.tsx` (Menu 1: Biodata Kelurahan Bintaro).
   - `DailyActivitySection.tsx` & `ActivityDetailModal.tsx` (Menu 2: 88 Jurnal Harian, grafik SVG, kalender, & modal detail).
+  - `ProjectShowcaseSection.tsx` (Hasil Projek Selama Magang: Web Laporan Pegawai Kelurahan Bintaro & Portofolio Pembimbing Industri).
   - `DocumentationSection.tsx`, `PhotoUploadPanel.tsx`, & `LightboxModal.tsx` (Menu 3: Galeri foto kegiatan & upload foto).
   - `TeamSection.tsx` & `QrShareCard.tsx` (Menu 4: Profil 2 siswa & QR Code).
 - **`src/data/`** — Data cadangan lokal di browser (`reportData.ts` & `shabrinaJurnal.ts`) supaya website tetap tampil cepat walau internet mati.

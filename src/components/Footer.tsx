@@ -48,6 +48,9 @@ export function Footer({ siteImages }: FooterProps) {
                 <a href="#daily-activity">Daily Activity (Jurnal Kegiatan)</a>
               </li>
               <li>
+                <a href="#hasil-projek">Hasil Projek Selama Magang</a>
+              </li>
+              <li>
                 <a href="#dokumentasi">Dokumentasi Foto</a>
               </li>
               <li>

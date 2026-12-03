@@ -109,9 +109,27 @@ export type SiteImageKey =
   | 'profil-rochimuloh'
   | 'profil-shabrina'
   | 'logo-jayaraya'
-  | 'logo-smkn20';
+  | 'logo-smkn20'
+  | 'projek-laporan-pegawai'
+  | 'projek-portofolio-pembimbing';
 
 export type SiteImagesMap = Partial<Record<SiteImageKey, string>>;
+
+export interface InternshipProjectItem {
+  id: string;
+  imageKey: SiteImageKey;
+  fallbackImage: string;
+  imageAlt: string;
+  browserLabel: string;
+  badgeText: string;
+  badgeClass: string;
+  tanggal: string;
+  pembuat: string;
+  judul: string;
+  ringkasan: string;
+  poinPenjelasan: string[];
+  tags: string[];
+}
 
 export interface MagangData {
   instansi: InstansiProfile;
