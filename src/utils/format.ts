@@ -20,6 +20,84 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
+export interface NumericDisplaySpec {
+  target: number;
+  decimals: number;
+  useGrouping: boolean;
+  suffix: string;
+  formattedTarget: string;
+}
+
+/** Parse integers, Indonesian thousand-grouped counts (34.500+), and comma decimals (4,52 km2). */
+export function parseNumericDisplay(raw: number | string, extraSuffix = ''): NumericDisplaySpec {
+  if (typeof raw === 'number') {
+    const decimals = Number.isInteger(raw) ? 0 : 2;
+    const useGrouping = Math.abs(raw) >= 1000;
+    const formatted = new Intl.NumberFormat('id-ID', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping,
+    }).format(raw);
+    return {
+      target: raw,
+      decimals,
+      useGrouping,
+      suffix: extraSuffix,
+      formattedTarget: `${formatted}${extraSuffix}`,
+    };
+  }
+
+  const trimmed = raw.trim();
+  const match = /^\s*([+-]?\d[\d.,]*)(.*)$/.exec(trimmed);
+  if (!match) {
+    return {
+      target: 0,
+      decimals: 0,
+      useGrouping: false,
+      suffix: `${trimmed}${extraSuffix}`,
+      formattedTarget: `${trimmed}${extraSuffix}`,
+    };
+  }
+
+  const [, numPart, rest] = match;
+  const suffix = `${rest}${extraSuffix}`;
+  const hasCommaDecimal = /,\d+$/.test(numPart);
+  const useGrouping = /\.\d{3}(?!\d)/.test(numPart);
+  let normalized = numPart;
+  let decimals = 0;
+
+  if (hasCommaDecimal) {
+    decimals = (numPart.split(',').pop() ?? '').length;
+    normalized = numPart.replace(/\./g, '').replace(',', '.');
+  } else if (useGrouping) {
+    normalized = numPart.replace(/\./g, '');
+  } else if (/\.\d+$/.test(numPart)) {
+    decimals = (numPart.split('.').pop() ?? '').length;
+  }
+
+  const parsed = Number(normalized);
+  const target = Number.isFinite(parsed) ? parsed : 0;
+  return {
+    target,
+    decimals,
+    useGrouping,
+    suffix,
+    formattedTarget: `${trimmed}${extraSuffix}`,
+  };
+}
+
+/** Format a live tween number matching the parsed Indonesian numeric specification. */
+export function formatNumericDisplay(val: number, spec: NumericDisplaySpec): string {
+  const factor = Math.pow(10, spec.decimals);
+  const rounded = spec.decimals > 0 ? Math.round(val * factor) / factor : Math.round(val);
+  const formatted = new Intl.NumberFormat('id-ID', {
+    minimumFractionDigits: spec.decimals,
+    maximumFractionDigits: spec.decimals,
+    useGrouping: spec.useGrouping,
+  }).format(rounded);
+  return `${formatted}${spec.suffix}`;
+}
+
 /** Per-photo CSS object-position framing so portrait documentation keeps key subjects visible. */
 const PHOTO_FOCUS_MAP: Record<string, string> = {
   'foto-12': 'center 36%',

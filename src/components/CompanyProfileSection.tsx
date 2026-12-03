@@ -1,5 +1,6 @@
 import type { InstansiProfile, SiteImagesMap } from '../types/report';
 import { handleImageFallback } from '../utils/format';
+import { AnimatedNumber } from './AnimatedNumber';
 
 interface CompanyProfileSectionProps {
   instansi: InstansiProfile;
@@ -60,9 +61,13 @@ export function CompanyProfileSection({ instansi, siteImages }: CompanyProfileSe
               </div>
 
               <div className="territory-grid">
-                {(instansi.statistikWilayah || []).map((st) => (
+                {(instansi.statistikWilayah || []).map((st, idx) => (
                   <div key={st.label} className="territory-tile">
-                    <span className="territory-val">{st.nilai}</span>
+                    <AnimatedNumber
+                      className="territory-val"
+                      value={st.nilai}
+                      delay={idx * 0.08}
+                    />
                     <span className="territory-label">{st.label}</span>
                   </div>
                 ))}

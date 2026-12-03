@@ -9,6 +9,7 @@ import type {
   PageSizeOption,
 } from '../types/report';
 import { prefersReducedMotion, unitClassName } from '../utils/format';
+import { AnimatedNumber } from './AnimatedNumber';
 
 interface DailyActivitySectionProps {
   jurnal: JournalEntry[];
@@ -87,31 +88,64 @@ export function DailyActivitySection({
     return { counts, maxVal, oktCount, novCount };
   }, [jurnal]);
 
-  // Animate chart bars cleanly when scrolled into view
+  // Animate chart bars & their unit counts cleanly when scrolled into view
   useGSAP(
     () => {
       const root = chartRef.current;
-      if (!root || prefersReducedMotion()) return;
+      if (!root) return;
       const bars = root.querySelectorAll('.chart-bar-fill');
-      if (!bars.length) return;
+      const labels = root.querySelectorAll<SVGTextElement>('.chart-bar-value');
 
-      gsap.fromTo(
-        bars,
-        { scaleX: 0, transformOrigin: 'left center' },
-        {
-          scaleX: 1,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power3.out',
+      if (prefersReducedMotion()) {
+        labels.forEach((lbl) => {
+          const finalText = lbl.getAttribute('data-count-final');
+          if (finalText) lbl.textContent = finalText;
+        });
+        return;
+      }
+
+      if (bars.length) {
+        gsap.fromTo(
+          bars,
+          { scaleX: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 92%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      labels.forEach((lbl, idx) => {
+        const target = Number(lbl.getAttribute('data-count-target')) || 0;
+        const counter = { val: 0 };
+        lbl.textContent = '0 entri';
+        gsap.to(counter, {
+          val: target,
+          duration: gsap.utils.clamp(0.85, 1.55, 0.72 + Math.log10(Math.max(1, target)) * 0.45),
+          delay: idx * 0.08,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: root,
             start: 'top 92%',
             once: true,
           },
-        }
-      );
+          onUpdate: () => {
+            lbl.textContent = `${Math.round(counter.val)} entri`;
+          },
+          onComplete: () => {
+            lbl.textContent = `${target} entri`;
+          },
+        });
+      });
     },
-    { scope: chartRef }
+    { scope: chartRef, dependencies: [jurnal.length], revertOnUpdate: true }
   );
 
   // Calendar days computation for Okt / Nov 2026
@@ -192,16 +226,6 @@ export function DailyActivitySection({
   const startIdx = isAll ? 0 : (currentPage - 1) * pageSizeNum;
   const visibleItems =
     totalItems === 0 ? [] : isAll ? filteredItems : filteredItems.slice(startIdx, startIdx + pageSizeNum);
-
-  const countSummaryText = useMemo(() => {
-    if (totalItems === 0) {
-      return `Menampilkan 0 dari ${jurnal.length} entri jurnal kegiatan`;
-    }
-    if (totalPages > 1) {
-      return `Menampilkan ${startIdx + 1}-${startIdx + visibleItems.length} dari ${totalItems} entri (Halaman ${currentPage} / ${totalPages})`;
-    }
-    return `Menampilkan ${totalItems} dari ${jurnal.length} entri jurnal kegiatan`;
-  }, [totalItems, totalPages, startIdx, visibleItems.length, currentPage, jurnal.length]);
 
   const renderedSignature = `${view}-${pageSize}-${currentPage}-${month}-${unit}-${intern}-${search}-${visibleItems.length}`;
 
@@ -322,12 +346,16 @@ export function DailyActivitySection({
                         fill={c.color}
                       />
                       <text
+                        className="chart-bar-value"
                         x={labelWidth + w + 10}
                         y={18}
                         fill="currentColor"
                         fontSize={12}
                         fontFamily="JetBrains Mono, monospace"
                         fontWeight={700}
+                        data-count-target={c.total}
+                        data-count-final={`${c.total} entri`}
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
                       >
                         {c.total} entri
                       </text>
@@ -339,8 +367,9 @@ export function DailyActivitySection({
                 className="mono"
                 style={{ margin: '8px 0 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}
               >
-                Distribusi bulanan: Oktober ({chartStats.oktCount} entri) | November (
-                {chartStats.novCount} entri)
+                Distribusi bulanan: Oktober (
+                <AnimatedNumber value={chartStats.oktCount} suffix=" entri" />) | November (
+                <AnimatedNumber value={chartStats.novCount} suffix=" entri" delay={0.12} />)
               </p>
             </div>
           </article>
@@ -574,7 +603,23 @@ export function DailyActivitySection({
         </div>
 
         <div className="results-status" aria-live="polite">
-          <span id="activityCountLabel">{countSummaryText}</span>
+          <span id="activityCountLabel">
+            {totalItems === 0 ? (
+              <>
+                Menampilkan 0 dari <AnimatedNumber value={jurnal.length} /> entri jurnal kegiatan
+              </>
+            ) : totalPages > 1 ? (
+              <>
+                Menampilkan {startIdx + 1}-{startIdx + visibleItems.length} dari{' '}
+                <AnimatedNumber value={totalItems} /> entri (Halaman {currentPage} / {totalPages})
+              </>
+            ) : (
+              <>
+                Menampilkan <AnimatedNumber value={totalItems} /> dari{' '}
+                <AnimatedNumber value={jurnal.length} /> entri jurnal kegiatan
+              </>
+            )}
+          </span>
           {hasFilter && (
             <button
               id="resetFiltersBtn"

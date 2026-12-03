@@ -1119,9 +1119,14 @@ html.is-intro-active body {
 
 .floating-badge-val {
   display: block;
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   font-weight: 700;
   color: var(--text-primary);
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Architectural Segmented Metric Dock */
@@ -1323,6 +1328,7 @@ html.is-intro-active body {
 
 .territory-val {
   display: block;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 700;

@@ -303,6 +303,10 @@ export function App() {
   viewStateRef.current = { view, pageSize, page };
 
   const enterPrintView = useCallback(() => {
+    document.querySelectorAll<Element>('[data-count-final]').forEach((el) => {
+      const finalVal = el.getAttribute('data-count-final');
+      if (finalVal) el.textContent = finalVal;
+    });
     if (!printSnapshotRef.current) {
       printSnapshotRef.current = { ...viewStateRef.current };
     }

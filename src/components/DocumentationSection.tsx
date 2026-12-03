@@ -11,6 +11,7 @@ import {
   isFeaturedGalleryCard,
   prefersReducedMotion,
 } from '../utils/format';
+import { AnimatedNumber } from './AnimatedNumber';
 import { PhotoUploadPanel } from './PhotoUploadPanel';
 
 const GALLERY_CATEGORIES = [
@@ -164,9 +165,10 @@ export function DocumentationSection({
               style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}
               id="galleryCountLabel"
             >
+              <AnimatedNumber value={filteredPhotos.length} /> foto ditampilkan
               {localPhotoCount
-                ? `${filteredPhotos.length} foto ditampilkan (${localPhotoCount} ${isCloudStorage ? 'diubah/diunggah' : 'lokal'})`
-                : `${filteredPhotos.length} foto ditampilkan`}
+                ? ` (${localPhotoCount} ${isCloudStorage ? 'diubah/diunggah' : 'lokal'})`
+                : ''}
             </span>
             <button
               id="togglePhotoUploadBtn"

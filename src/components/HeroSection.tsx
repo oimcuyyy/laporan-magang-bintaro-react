@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight } from 'lucide-react';
 import { handleImageFallback, prefersReducedMotion } from '../utils/format';
+import { AnimatedNumber } from './AnimatedNumber';
 
 interface HeroSectionProps {
   heroReveal: {
@@ -68,7 +69,7 @@ export function HeroSection({
   );
 
   // Hide stagger targets initially only while waiting for non-reduced intro exit,
-  // then animate them & count-up metrics once intro hands off
+  // then animate them into view once intro hands off
   useGSAP(
     () => {
       const heroEl = heroRef.current;
@@ -91,10 +92,6 @@ export function HeroSection({
           clearProps: 'transform,opacity',
           overwrite: true,
         });
-        heroEl.querySelectorAll<HTMLElement>('[data-count-target]').forEach((el) => {
-          const targetVal = el.getAttribute('data-count-target');
-          if (targetVal) el.textContent = targetVal;
-        });
         return;
       }
 
@@ -111,20 +108,6 @@ export function HeroSection({
           overwrite: true,
         }
       );
-
-      heroEl.querySelectorAll<HTMLElement>('[data-count-target]').forEach((el) => {
-        const targetVal = Number(el.getAttribute('data-count-target'));
-        if (!targetVal || Number.isNaN(targetVal)) return;
-        const counter = { val: 0 };
-        gsap.to(counter, {
-          val: targetVal,
-          duration: 0.55,
-          ease: 'power2.out',
-          onUpdate: () => {
-            el.textContent = String(Math.round(counter.val));
-          },
-        });
-      });
     },
     { scope: heroRef, dependencies: [heroReveal.triggered, heroReveal.immediate] }
   );
@@ -187,7 +170,13 @@ export function HeroSection({
               <div>
                 <span className="floating-badge-label">UP PMPTSP &amp; Satpel Dukcapil</span>
                 <strong className="floating-badge-val mono">
-                  {totalJurnal} Entri Jurnal Terverifikasi
+                  <AnimatedNumber
+                    value={totalJurnal}
+                    active={heroReveal.triggered}
+                    scrollTrigger={false}
+                    delay={heroReveal.immediate ? 0.04 : 0.16}
+                  />{' '}
+                  Entri Jurnal Terverifikasi
                 </strong>
               </div>
             </aside>
@@ -197,27 +186,45 @@ export function HeroSection({
         {/* Architectural Segmented Metric Dock */}
         <div className="summary-strip hero-stagger" aria-label="Ringkasan capaian magang">
           <div className="metric-box">
-            <span className="metric-value" id="statTotalJurnal" data-count-target={totalJurnal}>
-              {totalJurnal}
-            </span>
+            <AnimatedNumber
+              id="statTotalJurnal"
+              className="metric-value"
+              value={totalJurnal}
+              active={heroReveal.triggered}
+              scrollTrigger={false}
+              delay={heroReveal.immediate ? 0.05 : 0.18}
+            />
             <span className="metric-label">Entri Jurnal Terverifikasi</span>
           </div>
           <div className="metric-box">
-            <span className="metric-value" data-count-target={2}>
-              2
-            </span>
+            <AnimatedNumber
+              className="metric-value"
+              value={2}
+              active={heroReveal.triggered}
+              scrollTrigger={false}
+              delay={heroReveal.immediate ? 0.08 : 0.26}
+            />
             <span className="metric-label">Bulan Periode Magang</span>
           </div>
           <div className="metric-box">
-            <span className="metric-value" id="statTotalMedia">
-              {totalPhotos}
-            </span>
+            <AnimatedNumber
+              id="statTotalMedia"
+              className="metric-value"
+              value={totalPhotos}
+              active={heroReveal.triggered}
+              scrollTrigger={false}
+              delay={heroReveal.immediate ? 0.11 : 0.34}
+            />
             <span className="metric-label">Foto Dokumentasi Kerja</span>
           </div>
           <div className="metric-box">
-            <span className="metric-value" data-count-target={2}>
-              2
-            </span>
+            <AnimatedNumber
+              className="metric-value"
+              value={2}
+              active={heroReveal.triggered}
+              scrollTrigger={false}
+              delay={heroReveal.immediate ? 0.14 : 0.42}
+            />
             <span className="metric-label">Siswa Peserta XI RPL</span>
           </div>
         </div>
