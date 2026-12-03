@@ -160,8 +160,7 @@ export function HeroSection({
           </div>
 
           <div className="hero-stage">
-            <div className="hero-backdrop-plate" aria-hidden="true" data-parallax="38" />
-            <figure className="hero-figure hero-stagger" data-parallax="-22">
+            <figure className="hero-figure hero-stagger">
               <div className="hero-media-frame">
                 <img
                   src={heroImageUrl || 'assets/images/hero-kantor-bintaro.jpg'}
