@@ -959,6 +959,51 @@ export const MAGANG_DATA: MagangData = {
       "peserta": "Muhammad Rochimuloh",
       "judul": "Penataan Ruang Kerja & Berkas Administrasi",
       "caption": "Kondisi area kerja administrasi Kantor Kelurahan Bintaro pada penutupan periode praktik kerja lapangan 30 November 2026."
+    },
+    {
+      "id": "foto-12",
+      "file": "assets/images/doc-11-jemput-bola-dinsos-ikd.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "17 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Turun ke Wilayah Membantu Dinas Sosial Aktivasi IKD",
+      "caption": "Kegiatan jemput bola turun langsung ke wilayah bersama petugas Dinas Sosial untuk membantu warga mengaktifkan Identitas Kependudukan Digital (IKD) secara langsung di lapangan."
+    },
+    {
+      "id": "foto-13",
+      "file": "assets/images/doc-12-aplikasi-siak-terpusat.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "17 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Aplikasi Dukcapil SIAK Terpusat untuk Aktivasi IKD",
+      "caption": "Penggunaan aplikasi resmi Dukcapil bernama SIAK Terpusat yang berfungsi sebagai pusat aktivasi Identitas Kependudukan Digital (IKD) sekaligus operasi pencatatan data kependudukan secara real time."
+    },
+    {
+      "id": "foto-14",
+      "file": "assets/images/doc-13-web-verval-kelayakan.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "27 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Web Verifikasi Administrasi, Validasi Lapangan & Kelayakan",
+      "caption": "Sistem web pendataan untuk melaksanakan verifikasi administrasi warga, penginputan hasil validasi lapangan (Verval), serta penetapan status kelayakan penerima bantuan sosial."
+    },
+    {
+      "id": "foto-15",
+      "file": "assets/images/doc-14-web-perizinan-jakevo.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "18 November 2026",
+      "peserta": "Muhammad Rochimuloh",
+      "judul": "Web Administrasi Perizinan & Non-Perizinan Online",
+      "caption": "Penggunaan sistem web layanan administrasi perizinan dan non-perizinan (JAKEVO) di loket UP PMPTSP Kelurahan Bintaro untuk mengajukan dan memproses berkas permohonan warga secara online."
+    },
+    {
+      "id": "foto-16",
+      "file": "assets/images/doc-15-aktivasi-pin-ikd-siak.jpg",
+      "kategori": "Hasil Kerja",
+      "tanggal": "24 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Aktivasi Kode PIN IKD di Website SIAK Integrasi",
+      "caption": "Proses aktivasi kode PIN Identitas Kependudukan Digital (IKD) secara langsung di website SIAK Integrasi melalui pemindaian kode QR antara sistem Dukcapil dan ponsel pemohon."
     }
   ]
 };

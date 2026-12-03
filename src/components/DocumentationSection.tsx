@@ -5,7 +5,12 @@ import { useGSAP } from '@gsap/react';
 import { Upload } from 'lucide-react';
 import type { PhotoDocItem } from '../types/report';
 import type { StoredPhotoRecord } from '../utils/mediaStore';
-import { handleImageFallback, prefersReducedMotion } from '../utils/format';
+import {
+  getPhotoObjectPosition,
+  handleImageFallback,
+  isFeaturedGalleryCard,
+  prefersReducedMotion,
+} from '../utils/format';
 import { PhotoUploadPanel } from './PhotoUploadPanel';
 
 const GALLERY_CATEGORIES = [
@@ -205,7 +210,7 @@ export function DocumentationSection({
             </div>
           ) : (
             filteredPhotos.map((photo, idx) => {
-              const isFeatured = idx === 0 && galleryCategory === 'Semua';
+              const isFeatured = isFeaturedGalleryCard(idx, filteredPhotos.length, galleryCategory);
               return (
                 <figure
                   key={photo.id}
@@ -223,6 +228,7 @@ export function DocumentationSection({
                       className="parallax-media-img"
                       src={photo.file}
                       alt={photo.judul}
+                      style={{ objectPosition: getPhotoObjectPosition(photo.id) }}
                       onError={(e) => {
                         const fallback = basePhotos.find((item) => item.id === photo.id)?.file;
                         if (fallback && fallback !== photo.file) {
@@ -239,6 +245,7 @@ export function DocumentationSection({
                     </div>
                     <h3 className="photo-title">{photo.judul}</h3>
                     <p className="photo-desc">{photo.caption}</p>
+                    <p className="photo-participant">Peserta: {photo.peserta}</p>
 
                     {photo.isUploaded && (
                       <div className="photo-card-footer btn-print-hide">
