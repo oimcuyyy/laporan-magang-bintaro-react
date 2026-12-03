@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { isSupabaseConfigured, supabase, SUPABASE_STORAGE_BUCKET } from '../lib/supabase';
 import type { JournalEntry, PhotoDocItem, SiteImageKey, SiteImagesMap } from '../types/report';
 import type { StoredPhotoRecord } from '../utils/mediaStore';
+import { sortGalleryItems } from '../utils/format';
 
 interface JournalRow {
   id: string;
@@ -133,6 +134,7 @@ export function useSupabaseReport(
     const { data, error } = await supabase
       .from('documentation_photos')
       .select('*')
+      .eq('is_archived', false)
       .order('is_uploaded', { ascending: false })
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: false });
@@ -156,6 +158,7 @@ export function useSupabaseReport(
       supabase
         .from('documentation_photos')
         .select('*')
+        .eq('is_archived', false)
         .order('is_uploaded', { ascending: false })
         .order('sort_order', { ascending: true })
         .order('created_at', { ascending: false }),
@@ -199,7 +202,7 @@ export function useSupabaseReport(
   }, []);
 
   const cloudGalleryItems: PhotoDocItem[] =
-    photoRows !== null ? photoRows.map(mapPhotoRow) : fallbackPhotos;
+    photoRows !== null ? sortGalleryItems(photoRows.map(mapPhotoRow)) : fallbackPhotos;
 
   const cloudCustomCount = photoRows
     ? photoRows.filter((row) => row.is_uploaded || row.is_replaced).length

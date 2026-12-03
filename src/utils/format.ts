@@ -52,6 +52,36 @@ export function isFeaturedGalleryCard(index: number, total: number, category: st
   return false;
 }
 
+const DEFAULT_GALLERY_ORDER = [
+  'foto-17',
+  'foto-02',
+  'foto-03',
+  'foto-04',
+  'foto-15',
+  'foto-19',
+  'foto-12',
+  'foto-13',
+  'foto-16',
+  'foto-18',
+  'foto-14',
+  'foto-20',
+  'foto-21',
+];
+
+const DEFAULT_GALLERY_RANK = new Map(DEFAULT_GALLERY_ORDER.map((id, idx) => [id, idx]));
+
+/** Keeps custom uploads at the top and orders curated gallery slots consistently. */
+export function sortGalleryItems<T extends { id: string; isUploaded?: boolean }>(items: T[]): T[] {
+  return items.slice().sort((a, b) => {
+    if (Boolean(a.isUploaded) !== Boolean(b.isUploaded)) {
+      return a.isUploaded ? -1 : 1;
+    }
+    const rankA = DEFAULT_GALLERY_RANK.get(a.id) ?? 999;
+    const rankB = DEFAULT_GALLERY_RANK.get(b.id) ?? 999;
+    return rankA - rankB;
+  });
+}
+
 /** Swap an image back to a bundled asset path once if a remote CDN URL fails offline. */
 export function handleImageFallback(
   event: SyntheticEvent<HTMLImageElement>,

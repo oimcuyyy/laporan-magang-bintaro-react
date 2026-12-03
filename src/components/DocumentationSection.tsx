@@ -53,11 +53,22 @@ export function DocumentationSection({
   const galleryRef = useRef<HTMLDivElement>(null);
   const galleryChangedRef = useRef(false);
 
+  const availableCategories = useMemo(() => {
+    const present = new Set(effectiveItems.map((item) => item.kategori));
+    return GALLERY_CATEGORIES.filter((cat) => cat === 'Semua' || present.has(cat));
+  }, [effectiveItems]);
+
+  const activeCategory = availableCategories.includes(
+    galleryCategory as (typeof GALLERY_CATEGORIES)[number]
+  )
+    ? galleryCategory
+    : 'Semua';
+
   const filteredPhotos = useMemo(() => {
     return effectiveItems.filter(
-      (p) => galleryCategory === 'Semua' || p.kategori === galleryCategory
+      (p) => activeCategory === 'Semua' || p.kategori === activeCategory
     );
-  }, [effectiveItems, galleryCategory]);
+  }, [effectiveItems, activeCategory]);
 
   const galleryKey = `${galleryCategory}-${filteredPhotos.map((p) => `${p.id}:${p.file}`).join('|')}`;
 
@@ -132,10 +143,10 @@ export function DocumentationSection({
             role="group"
             aria-label="Filter kategori foto dokumentasi"
           >
-            {GALLERY_CATEGORIES.map((cat) => (
+            {availableCategories.map((cat) => (
               <button
                 key={cat}
-                className={`chip-btn${galleryCategory === cat ? ' is-active' : ''}`}
+                className={`chip-btn${activeCategory === cat ? ' is-active' : ''}`}
                 type="button"
                 onClick={() => {
                   galleryChangedRef.current = true;
@@ -210,7 +221,7 @@ export function DocumentationSection({
             </div>
           ) : (
             filteredPhotos.map((photo, idx) => {
-              const isFeatured = isFeaturedGalleryCard(idx, filteredPhotos.length, galleryCategory);
+              const isFeatured = isFeaturedGalleryCard(idx, filteredPhotos.length, activeCategory);
               return (
                 <figure
                   key={photo.id}

@@ -862,13 +862,13 @@ export const MAGANG_DATA: MagangData = {
     .sort((a, b) => a.tanggal.localeCompare(b.tanggal)),
   "dokumentasi": [
     {
-      "id": "foto-01",
-      "file": "assets/images/doc-01-lingkungan-kantor.jpg",
+      "id": "foto-17",
+      "file": "assets/images/doc-16-ruangan-pelayanan-terpadu.jpg",
       "kategori": "Lingkungan Kerja",
-      "tanggal": "1 Oktober 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Area Pelayanan Terpadu Kantor Kelurahan Bintaro",
-      "caption": "Suasana ruang pelayanan terpadu Kantor Kelurahan Bintaro yang rapi dan terang sebagai lingkungan kerja selama pelaksanaan PKL."
+      "tanggal": "15 Oktober 2026",
+      "peserta": "Muhammad Rochimuloh & Shabrina",
+      "judul": "Ruangan Pelayanan Terpadu Kantor Kelurahan Bintaro",
+      "caption": "Suasana nyata ruangan Pelayanan Terpadu Kantor Kelurahan Bintaro lengkap dengan meja loket pelayanan warga, petugas ASN, papan standar pelayanan, serta QR layanan resmi."
     },
     {
       "id": "foto-02",
@@ -898,67 +898,22 @@ export const MAGANG_DATA: MagangData = {
       "caption": "Ekosistem layanan digital DPMPTSP DKI Jakarta yang juga dipelajari serta didokumentasikan pada website portofolio pembimbing industri."
     },
     {
-      "id": "foto-05",
-      "file": "assets/images/doc-05-administrasi-loket.jpg",
+      "id": "foto-15",
+      "file": "assets/images/doc-14-web-perizinan-jakevo.jpg",
       "kategori": "Aktivitas Pekerjaan",
-      "tanggal": "6 Oktober 2026",
+      "tanggal": "18 November 2026",
       "peserta": "Muhammad Rochimuloh",
-      "judul": "Pengecekan Berkas & Formulir Layanan Loket",
-      "caption": "Pemeriksaan kelengkapan formulir dan berkas pemohon perpanjangan makam sebelum diinput melalui portal JAKEVO."
+      "judul": "Web Administrasi Perizinan & Non-Perizinan Online",
+      "caption": "Penggunaan sistem web layanan administrasi perizinan dan non-perizinan (JAKEVO) di loket UP PMPTSP Kelurahan Bintaro untuk mengajukan dan memproses berkas permohonan warga secara online."
     },
     {
-      "id": "foto-06",
-      "file": "assets/images/doc-05-pendampingan-umkm.jpg",
+      "id": "foto-19",
+      "file": "assets/images/doc-18-fotokopi-berkas-pelayanan.jpg",
       "kategori": "Aktivitas Pekerjaan",
-      "tanggal": "20 Oktober 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Pelayanan Pemohon di Loket UP PMPTSP Bintaro",
-      "caption": "Suasana pelayanan di area terpadu Kelurahan Bintaro saat membantu pegawai mengurus berkas tugas harian sesuai arahan pembimbing."
-    },
-    {
-      "id": "foto-07",
-      "file": "assets/images/doc-06-pengerjaan-web.jpg",
-      "kategori": "Proses Pengerjaan Proyek",
-      "tanggal": "13 Oktober 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Pengembangan Web Laporan Pelayanan Pegawai & Portofolio",
-      "caption": "Proses penulisan kode untuk web laporan rekap total pelayanan pegawai Kantor Kelurahan Bintaro (per hari, bulan, dan tahun) serta web portofolio pembimbing."
-    },
-    {
-      "id": "foto-08",
-      "file": "assets/images/doc-07-maintenance-lan.jpg",
-      "kategori": "Aktivitas Pekerjaan",
-      "tanggal": "14 Oktober 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Kesiapan Perangkat Kerja & Jaringan Komputer Loket",
-      "caption": "Pengecekan konektivitas komputer kerja loket PTSP agar pengisian data perpanjangan makam di web JAKEVO berjalan tanpa hambatan."
-    },
-    {
-      "id": "foto-09",
-      "file": "assets/images/doc-08-briefing-tim.jpg",
-      "kategori": "Briefing & Diskusi",
-      "tanggal": "26 November 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Koordinasi Pembuatan Web Portofolio Pembimbing",
-      "caption": "Diskusi kebutuhan konten dan struktur website portofolio bersama pembimbing industri Bapak Fauzi Bimo Nugroho."
-    },
-    {
-      "id": "foto-10",
-      "file": "assets/images/doc-09-hasil-web-laporan.png",
-      "kategori": "Hasil Kerja",
-      "tanggal": "30 November 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Antarmuka Website Laporan Magang SMKN 20 Jakarta",
-      "caption": "Tampilan website laporan magang berbasis HTML5, CSS3, dan JavaScript lengkap dengan grafik statistik, kalender kegiatan, dan filter pencarian."
-    },
-    {
-      "id": "foto-11",
-      "file": "assets/images/doc-10-arsip-dokumen.jpg",
-      "kategori": "Hasil Kerja",
-      "tanggal": "30 November 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Penataan Ruang Kerja & Berkas Administrasi",
-      "caption": "Kondisi area kerja administrasi Kantor Kelurahan Bintaro pada penutupan periode praktik kerja lapangan 30 November 2026."
+      "tanggal": "22 Oktober 2026",
+      "peserta": "Muhammad Rochimuloh & Shabrina",
+      "judul": "Fotokopi & Penggandaan Berkas Keperluan Pelayanan",
+      "caption": "Aktivitas memfotokopi serta menyiapkan kelengkapan berkas dan formulir administrasi warga di mesin pengganda kantor untuk menunjang proses pelayanan di loket."
     },
     {
       "id": "foto-12",
@@ -979,24 +934,6 @@ export const MAGANG_DATA: MagangData = {
       "caption": "Penggunaan aplikasi resmi Dukcapil bernama SIAK Terpusat yang berfungsi sebagai pusat aktivasi Identitas Kependudukan Digital (IKD) sekaligus operasi pencatatan data kependudukan secara real time."
     },
     {
-      "id": "foto-14",
-      "file": "assets/images/doc-13-web-verval-kelayakan.jpg",
-      "kategori": "Aktivitas Pekerjaan",
-      "tanggal": "27 November 2026",
-      "peserta": "Shabrina",
-      "judul": "Web Verifikasi Administrasi, Validasi Lapangan & Kelayakan",
-      "caption": "Sistem web pendataan untuk melaksanakan verifikasi administrasi warga, penginputan hasil validasi lapangan (Verval), serta penetapan status kelayakan penerima bantuan sosial."
-    },
-    {
-      "id": "foto-15",
-      "file": "assets/images/doc-14-web-perizinan-jakevo.jpg",
-      "kategori": "Aktivitas Pekerjaan",
-      "tanggal": "18 November 2026",
-      "peserta": "Muhammad Rochimuloh",
-      "judul": "Web Administrasi Perizinan & Non-Perizinan Online",
-      "caption": "Penggunaan sistem web layanan administrasi perizinan dan non-perizinan (JAKEVO) di loket UP PMPTSP Kelurahan Bintaro untuk mengajukan dan memproses berkas permohonan warga secara online."
-    },
-    {
       "id": "foto-16",
       "file": "assets/images/doc-15-aktivasi-pin-ikd-siak.jpg",
       "kategori": "Hasil Kerja",
@@ -1004,15 +941,6 @@ export const MAGANG_DATA: MagangData = {
       "peserta": "Shabrina",
       "judul": "Aktivasi Kode PIN IKD di Website SIAK Integrasi",
       "caption": "Proses aktivasi kode PIN Identitas Kependudukan Digital (IKD) secara langsung di website SIAK Integrasi melalui pemindaian kode QR antara sistem Dukcapil dan ponsel pemohon."
-    },
-    {
-      "id": "foto-17",
-      "file": "assets/images/doc-16-ruangan-pelayanan-terpadu.jpg",
-      "kategori": "Lingkungan Kerja",
-      "tanggal": "15 Oktober 2026",
-      "peserta": "Muhammad Rochimuloh & Shabrina",
-      "judul": "Ruangan Pelayanan Terpadu Kantor Kelurahan Bintaro",
-      "caption": "Suasana nyata ruangan Pelayanan Terpadu Kantor Kelurahan Bintaro lengkap dengan meja loket pelayanan warga, petugas ASN, papan standar pelayanan, serta QR layanan resmi."
     },
     {
       "id": "foto-18",
@@ -1024,13 +952,13 @@ export const MAGANG_DATA: MagangData = {
       "caption": "Pelaksanaan kegiatan jemput bola Satpel Dukcapil dengan turun langsung ke wilayah warga untuk memberikan layanan administrasi kependudukan sebagaimana pelayanan di kantor kelurahan."
     },
     {
-      "id": "foto-19",
-      "file": "assets/images/doc-18-fotokopi-berkas-pelayanan.jpg",
+      "id": "foto-14",
+      "file": "assets/images/doc-13-web-verval-kelayakan.jpg",
       "kategori": "Aktivitas Pekerjaan",
-      "tanggal": "22 Oktober 2026",
-      "peserta": "Muhammad Rochimuloh & Shabrina",
-      "judul": "Fotokopi & Penggandaan Berkas Keperluan Pelayanan",
-      "caption": "Aktivitas memfotokopi serta menyiapkan kelengkapan berkas dan formulir administrasi warga di mesin pengganda kantor untuk menunjang proses pelayanan di loket."
+      "tanggal": "27 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Web Verifikasi Administrasi, Validasi Lapangan & Kelayakan",
+      "caption": "Sistem web pendataan untuk melaksanakan verifikasi administrasi warga, penginputan hasil validasi lapangan (Verval), serta penetapan status kelayakan penerima bantuan sosial."
     },
     {
       "id": "foto-20",
