@@ -89,7 +89,9 @@ export function LightboxModal({
             {item.caption}
           </p>
           <p id="lightboxMeta" className="mono lightbox-meta">
-            {item.tanggal} · Peserta: {item.peserta}
+            {item.id.startsWith('projek-') && item.tanggal
+              ? `${item.tanggal} · Peserta: ${item.peserta}`
+              : `Peserta: ${item.peserta}`}
           </p>
         </div>
 

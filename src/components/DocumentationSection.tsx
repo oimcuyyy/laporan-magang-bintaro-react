@@ -252,7 +252,6 @@ export function DocumentationSection({
                   <figcaption className="photo-caption-body">
                     <div className="photo-meta-row">
                       <span className="photo-category">{photo.kategori}</span>
-                      <span className="mono">{photo.tanggal}</span>
                     </div>
                     <h3 className="photo-title">{photo.judul}</h3>
                     <p className="photo-desc">{photo.caption}</p>

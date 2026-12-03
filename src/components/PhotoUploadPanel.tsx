@@ -50,7 +50,6 @@ export function PhotoUploadPanel({
   const [kategori, setKategori] = useState<string>('Aktivitas Pekerjaan');
   const [peserta, setPeserta] = useState<string>('Muhammad Rochimuloh');
   const [judul, setJudul] = useState('');
-  const [tanggal, setTanggal] = useState('30 November 2026');
   const [caption, setCaption] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ text: string; isError: boolean } | null>(null);
@@ -174,7 +173,7 @@ export function PhotoUploadPanel({
 
     const customTitle = judul.trim();
     const customCaption = caption.trim();
-    const cleanDate = tanggal.trim() || '30 November 2026';
+    const cleanDate = '30 November 2026';
 
     setIsSubmitting(true);
     setStatusMsg(null);
@@ -448,7 +447,7 @@ export function PhotoUploadPanel({
               </option>
             </select>
           </div>
-          <div>
+          <div className="upload-field-full">
             <label className="field-label" htmlFor="uploadPhotoTitle">
               Judul Foto
             </label>
@@ -461,20 +460,6 @@ export function PhotoUploadPanel({
               placeholder="Kosongkan untuk memakai nama file otomatis"
               value={judul}
               onChange={(e) => setJudul(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="field-label" htmlFor="uploadPhotoDate">
-              Tanggal Kegiatan
-            </label>
-            <input
-              id="uploadPhotoDate"
-              className="search-input"
-              style={{ paddingLeft: '12px' }}
-              type="text"
-              maxLength={40}
-              value={tanggal}
-              onChange={(e) => setTanggal(e.target.value)}
             />
           </div>
         </div>
