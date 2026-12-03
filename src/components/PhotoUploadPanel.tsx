@@ -43,7 +43,7 @@ export function PhotoUploadPanel({
   onResetAll,
 }: PhotoUploadPanelProps) {
   const [uploadMode, setUploadMode] = useState<'add' | 'replace'>('add');
-  const [slotId, setSlotId] = useState<string>(() => basePhotos[0]?.id ?? 'foto-17');
+  const [slotId, setSlotId] = useState<string>(() => basePhotos[0]?.id ?? 'foto-22');
   const [queued, setQueued] = useState<QueuedPhoto[]>([]);
   const [dragOver, setDragOver] = useState(false);
 

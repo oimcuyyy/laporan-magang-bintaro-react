@@ -1,0 +1,55 @@
+-- Add group photo together with Kelurahan, PTSP, Dukcapil, Dinsos officers & PTSP leadership (foto-22)
+
+INSERT INTO public.documentation_photos (
+  id,
+  sort_order,
+  is_default,
+  is_uploaded,
+  is_replaced,
+  storage_path,
+  image_url,
+  kategori,
+  tanggal,
+  peserta,
+  judul,
+  caption,
+  default_storage_path,
+  default_image_url,
+  default_kategori,
+  default_tanggal,
+  default_peserta,
+  default_judul,
+  default_caption,
+  is_archived
+)
+VALUES (
+  'foto-22',
+  22,
+  true,
+  false,
+  false,
+  'uploads/default/doc-21-foto-bersama-tim-pelayanan.jpg',
+  'https://xkoructfewirgdqoznrk.supabase.co/storage/v1/object/public/dokumentasi-media/uploads/default/doc-21-foto-bersama-tim-pelayanan.jpg',
+  'Lingkungan Kerja',
+  '30 November 2026',
+  'Muhammad Rochimuloh & Shabrina',
+  'Foto Bersama Petugas Kelurahan, PTSP, Dukcapil, Dinsos & Petinggi PTSP',
+  'Dokumentasi foto bersama petugas pelayanan Kelurahan Bintaro, tim UP PMPTSP, Satpel Dukcapil, Dinas Sosial, serta pimpinan/petinggi PTSP di Ruang Pelayanan Terpadu.',
+  'uploads/default/doc-21-foto-bersama-tim-pelayanan.jpg',
+  'https://xkoructfewirgdqoznrk.supabase.co/storage/v1/object/public/dokumentasi-media/uploads/default/doc-21-foto-bersama-tim-pelayanan.jpg',
+  'Lingkungan Kerja',
+  '30 November 2026',
+  'Muhammad Rochimuloh & Shabrina',
+  'Foto Bersama Petugas Kelurahan, PTSP, Dukcapil, Dinsos & Petinggi PTSP',
+  'Dokumentasi foto bersama petugas pelayanan Kelurahan Bintaro, tim UP PMPTSP, Satpel Dukcapil, Dinas Sosial, serta pimpinan/petinggi PTSP di Ruang Pelayanan Terpadu.',
+  false
+)
+ON CONFLICT (id) DO UPDATE SET
+  is_archived = false,
+  storage_path = EXCLUDED.storage_path,
+  image_url = EXCLUDED.image_url,
+  kategori = EXCLUDED.kategori,
+  tanggal = EXCLUDED.tanggal,
+  peserta = EXCLUDED.peserta,
+  judul = EXCLUDED.judul,
+  caption = EXCLUDED.caption;

@@ -32,6 +32,7 @@ const PHOTO_FOCUS_MAP: Record<string, string> = {
   'foto-19': 'center 35%',
   'foto-20': 'center 22%',
   'foto-21': 'center 30%',
+  'foto-22': 'center 28%',
 };
 
 export function getPhotoObjectPosition(photoId: string): string {
@@ -53,6 +54,7 @@ export function isFeaturedGalleryCard(index: number, total: number, category: st
 }
 
 const DEFAULT_GALLERY_ORDER = [
+  'foto-22',
   'foto-17',
   'foto-02',
   'foto-03',

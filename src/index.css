@@ -3232,11 +3232,13 @@ html.is-intro-active body {
     grid-column: span 2;
   }
 
-  .photo-card-featured:not(:first-child) {
+  .photo-card-featured:not(:first-child),
+  .gallery-grid:has(> .photo-card:nth-child(even):last-child) .photo-card-featured {
     grid-column: auto;
   }
 
-  .photo-card-featured:not(:first-child) .photo-trigger {
+  .photo-card-featured:not(:first-child) .photo-trigger,
+  .gallery-grid:has(> .photo-card:nth-child(even):last-child) .photo-card-featured .photo-trigger {
     aspect-ratio: 4 / 3;
   }
 }
@@ -3943,11 +3945,13 @@ html.is-intro-active body {
     aspect-ratio: 16 / 7.2 !important;
   }
 
-  .photo-card-featured:not(:first-child) {
+  .photo-card-featured:not(:first-child),
+  .gallery-grid:has(> .photo-card:nth-child(even):last-child) .photo-card-featured {
     grid-column: auto !important;
   }
 
-  .photo-card-featured:not(:first-child) .photo-trigger {
+  .photo-card-featured:not(:first-child) .photo-trigger,
+  .gallery-grid:has(> .photo-card:nth-child(even):last-child) .photo-card-featured .photo-trigger {
     aspect-ratio: 16 / 9 !important;
   }
 

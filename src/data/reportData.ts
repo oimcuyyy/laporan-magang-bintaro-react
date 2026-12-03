@@ -862,6 +862,15 @@ export const MAGANG_DATA: MagangData = {
     .sort((a, b) => a.tanggal.localeCompare(b.tanggal)),
   "dokumentasi": [
     {
+      "id": "foto-22",
+      "file": "assets/images/doc-21-foto-bersama-tim-pelayanan.jpg",
+      "kategori": "Lingkungan Kerja",
+      "tanggal": "30 November 2026",
+      "peserta": "Muhammad Rochimuloh & Shabrina",
+      "judul": "Foto Bersama Petugas Kelurahan, PTSP, Dukcapil, Dinsos & Petinggi PTSP",
+      "caption": "Dokumentasi foto bersama petugas pelayanan Kelurahan Bintaro, tim UP PMPTSP, Satpel Dukcapil, Dinas Sosial, serta pimpinan/petinggi PTSP di Ruang Pelayanan Terpadu."
+    },
+    {
       "id": "foto-17",
       "file": "assets/images/doc-16-ruangan-pelayanan-terpadu.jpg",
       "kategori": "Lingkungan Kerja",
