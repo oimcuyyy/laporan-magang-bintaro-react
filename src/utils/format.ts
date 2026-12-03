@@ -27,6 +27,11 @@ const PHOTO_FOCUS_MAP: Record<string, string> = {
   'foto-14': 'center 35%',
   'foto-15': 'center 22%',
   'foto-16': 'center 40%',
+  'foto-17': 'center 45%',
+  'foto-18': 'center 50%',
+  'foto-19': 'center 35%',
+  'foto-20': 'center 22%',
+  'foto-21': 'center 30%',
 };
 
 export function getPhotoObjectPosition(photoId: string): string {
@@ -35,12 +40,15 @@ export function getPhotoObjectPosition(photoId: string): string {
 
 /**
  * Keeps the asymmetric gallery rows balanced across 3-column desktop and 2-column tablet grids
- * (e.g. 16 cards with 2 featured slots = 18 tracks -> 6 full rows on desktop, 9 on tablet).
+ * (e.g. 21 cards + 3 featured landscape slots = 24 tracks -> 8 full rows desktop, 12 tablet).
  */
 export function isFeaturedGalleryCard(index: number, total: number, category: string): boolean {
   if (category !== 'Semua' || total < 3) return false;
-  if (index === 0) return total % 3 !== 0 || total >= 12;
-  if (index === 9 && total >= 12 && (total + 2) % 3 === 0) return true;
+  const rem = total % 3;
+  const featuredCount = rem === 2 ? 1 : rem === 1 && total >= 10 ? 2 : total >= 18 ? 3 : 0;
+  if (featuredCount >= 1 && index === 0) return true;
+  if (featuredCount >= 2 && index === 9) return true;
+  if (featuredCount >= 3 && index === 16) return true;
   return false;
 }
 

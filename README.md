@@ -1,6 +1,6 @@
 # Website Laporan Magang Kelurahan Bintaro (Versi React + Supabase)
 
-Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal Laporan Magang Industri (PKL) siswa XI RPL SMKN 20 Jakarta di **Kantor Kelurahan Bintaro** periode **1 Oktober – 30 November 2026**. Website ini memuat **88 aktivitas harian** (43 aktivitas Muhammad Rochimuloh di PTSP JAKEVO & web, 45 aktivitas Shabrina di Satpel Dukcapil & Dinas Sosial), galeri **16 foto kegiatan** (dengan upload & ganti foto), profil 2 siswa, dan sudah terhubung ke **Supabase** (database & penyimpanan gambar).
+Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal Laporan Magang Industri (PKL) siswa XI RPL SMKN 20 Jakarta di **Kantor Kelurahan Bintaro** periode **1 Oktober – 30 November 2026**. Website ini memuat **88 aktivitas harian** (43 aktivitas Muhammad Rochimuloh di PTSP JAKEVO & web, 45 aktivitas Shabrina di Satpel Dukcapil & Dinas Sosial), galeri **21 foto kegiatan** (dengan upload & ganti foto), profil 2 siswa, dan sudah terhubung ke **Supabase** (database & penyimpanan gambar).
 
 > **Penting untuk Pengumpulan Ujian Praktik SMKN 20 Jakarta:**  
 > Jika guru penguji mewajibkan source code **HTML5, CSS3, dan JavaScript murni** (tanpa React/Vite), gunakan folder sebelah [`../laporan-magang-bintaro-smkn20`](../laporan-magang-bintaro-smkn20/README.md). Fiturnya sudah disamakan (88 aktivitas lengkap, UI rapi, dan terhubung ke Supabase juga).
@@ -64,7 +64,7 @@ Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal La
 
 1. Saat website dibuka, React langsung menampilkan data awal agar tidak menunggu loading kosong, lalu **`useSupabaseReport`** mengambil data terbaru dari Supabase:
    - **`journal_entries`** — Menyimpan **88 aktivitas harian** (bersifat *read-only* dari browser agar data ujian aman).
-   - **`documentation_photos`** — Menyimpan **16 foto kegiatan** (11 dokumentasi utama & 5 dokumentasi lapangan/aplikasi) ditambah foto yang diunggah atau diganti langsung lewat panel upload.
+   - **`documentation_photos`** — Menyimpan **21 foto kegiatan** (dokumentasi lingkungan kerja, lapangan, aplikasi layanan, serta upload/penggantian foto lewat panel upload).
    - **`site_images`** — Menyimpan URL **5 gambar utama** (foto gedung hero, logo Pemprov DKI, logo SMKN 20, foto profil Muhammad Rochimuloh, dan foto profil Shabrina).
    - **Bucket Storage `dokumentasi-media`** — Tempat menyimpan file gambar (maks. 25 MB/foto).
 2. Jika foto di Supabase gagal dimuat atau internet mati, fungsi `handleImageFallback` otomatis menampilkan file gambar cadangan dari folder `public/assets/images/`.

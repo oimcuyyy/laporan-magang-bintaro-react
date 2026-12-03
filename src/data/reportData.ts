@@ -1004,6 +1004,51 @@ export const MAGANG_DATA: MagangData = {
       "peserta": "Shabrina",
       "judul": "Aktivasi Kode PIN IKD di Website SIAK Integrasi",
       "caption": "Proses aktivasi kode PIN Identitas Kependudukan Digital (IKD) secara langsung di website SIAK Integrasi melalui pemindaian kode QR antara sistem Dukcapil dan ponsel pemohon."
+    },
+    {
+      "id": "foto-17",
+      "file": "assets/images/doc-16-ruangan-pelayanan-terpadu.jpg",
+      "kategori": "Lingkungan Kerja",
+      "tanggal": "15 Oktober 2026",
+      "peserta": "Muhammad Rochimuloh & Shabrina",
+      "judul": "Ruangan Pelayanan Terpadu Kantor Kelurahan Bintaro",
+      "caption": "Suasana nyata ruangan Pelayanan Terpadu Kantor Kelurahan Bintaro lengkap dengan meja loket pelayanan warga, petugas ASN, papan standar pelayanan, serta QR layanan resmi."
+    },
+    {
+      "id": "foto-18",
+      "file": "assets/images/doc-17-jemput-bola-dukcapil-wilayah.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "28 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Kegiatan Jemput Bola Satpel Dukcapil ke Wilayah",
+      "caption": "Pelaksanaan kegiatan jemput bola Satpel Dukcapil dengan turun langsung ke wilayah warga untuk memberikan layanan administrasi kependudukan sebagaimana pelayanan di kantor kelurahan."
+    },
+    {
+      "id": "foto-19",
+      "file": "assets/images/doc-18-fotokopi-berkas-pelayanan.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "22 Oktober 2026",
+      "peserta": "Muhammad Rochimuloh & Shabrina",
+      "judul": "Fotokopi & Penggandaan Berkas Keperluan Pelayanan",
+      "caption": "Aktivitas memfotokopi serta menyiapkan kelengkapan berkas dan formulir administrasi warga di mesin pengganda kantor untuk menunjang proses pelayanan di loket."
+    },
+    {
+      "id": "foto-20",
+      "file": "assets/images/doc-19-input-verban-ke-siksng.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "19 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Input Data dari Web Verban ke Web SIKS-NG (Usulan Bansos)",
+      "caption": "Proses penginputan dan sinkronisasi data warga dari portal Verban (Verval Bansos) ke website SIKS-NG untuk mengusulkan kelayakan warga baru sebagai penerima bantuan sosial."
+    },
+    {
+      "id": "foto-21",
+      "file": "assets/images/doc-20-verifikasi-nik-dwh-dukcapil.jpg",
+      "kategori": "Aktivitas Pekerjaan",
+      "tanggal": "14 November 2026",
+      "peserta": "Shabrina",
+      "judul": "Verifikasi NIK Warga di Web DWH Dukcapil untuk Dinas Sosial",
+      "caption": "Membantu Dinas Sosial menginput data dan memverifikasi NIK warga melalui portal Pemanfaatan DWH Dukcapil saat nomor NIK tidak terbaca pada kartu undangan penerima bantuan."
     }
   ]
 };
