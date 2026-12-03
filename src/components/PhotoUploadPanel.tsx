@@ -115,7 +115,7 @@ export function PhotoUploadPanel({
     const accepted: File[] = [];
 
     files.forEach((f) => {
-      const check = validateMediaFile(f, 'image');
+      const check = validateMediaFile(f);
       if (check.ok) accepted.push(f);
       else rejected.push(check.error);
     });

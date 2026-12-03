@@ -91,8 +91,8 @@ export function App() {
     setPage(1);
   }, []);
 
-  // IndexedDB Local Media Hook (video + offline fallback) & Supabase Cloud Sync
-  const media = useLocalMedia(MAGANG_DATA.dokumentasi, MAGANG_DATA.video);
+  // IndexedDB Local Media Hook (offline photo fallback) & Supabase Cloud Sync
+  const media = useLocalMedia(MAGANG_DATA.dokumentasi);
   const cloud = useSupabaseReport(MAGANG_DATA.jurnal, MAGANG_DATA.dokumentasi);
 
   const activeJurnal = cloud.jurnal;
@@ -159,7 +159,7 @@ export function App() {
       const progressBar = document.getElementById('pageProgressBar');
 
       const revealTargets = gsap.utils.toArray<HTMLElement>(
-        '.reveal-card, .student-card, .share-card, .video-showcase',
+        '.reveal-card, .student-card, .share-card',
         root
       );
       let pendingRevealTargets: HTMLElement[] = [];
@@ -419,9 +419,7 @@ export function App() {
 
         <DocumentationSection
           basePhotos={MAGANG_DATA.dokumentasi}
-          baseVideo={MAGANG_DATA.video}
           effectiveItems={activeGalleryItems}
-          uploadedVideo={media.uploadedVideo}
           localPhotoCount={activeCustomPhotoCount}
           isCloudStorage={cloud.isCloudReady}
           onAddPhotos={cloud.isCloudReady ? cloud.addCloudPhotos : media.addUploadedPhotos}
@@ -429,8 +427,6 @@ export function App() {
           onDeleteUploaded={cloud.isCloudReady ? cloud.deleteCloudPhoto : media.deleteUploadedPhoto}
           onRestoreSlot={cloud.isCloudReady ? cloud.restoreCloudSlot : media.restoreDefaultSlot}
           onResetAllPhotos={cloud.isCloudReady ? cloud.resetAllCloudPhotos : media.resetAllPhotos}
-          onUploadVideo={media.uploadLocalVideo}
-          onResetVideo={media.resetLocalVideo}
           onOpenLightbox={handleOpenLightbox}
         />
 

@@ -960,12 +960,5 @@ export const MAGANG_DATA: MagangData = {
       "judul": "Penataan Ruang Kerja & Berkas Administrasi",
       "caption": "Kondisi area kerja administrasi Kantor Kelurahan Bintaro pada penutupan periode praktik kerja lapangan 30 November 2026."
     }
-  ],
-  "video": {
-    "judul": "Kilas Balik Kegiatan Magang 2 Bulan di Kantor Kelurahan Bintaro",
-    "deskripsi": "Rangkuman video dokumentasi aktivitas pelayanan loket PTSP JAKEVO, pembuatan web laporan rekap pelayanan pegawai Kantor Kelurahan Bintaro, serta pembuatan portofolio pembimbing industri periode 1 Oktober - 30 November 2026.",
-    "fileLokal": "assets/video/dokumentasi-magang-bintaro.mp4",
-    "poster": "assets/images/doc-06-pengerjaan-web.jpg",
-    "durasi": "00:26"
-  }
+  ]
 };

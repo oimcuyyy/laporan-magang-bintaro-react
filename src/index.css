@@ -299,7 +299,6 @@ select {
 .activity-overview-grid > *,
 .toolbar-card > *,
 .status-notice-card > *,
-.video-showcase > *,
 .gallery-grid > *,
 .team-grid > *,
 .share-card > *,
@@ -2096,52 +2095,8 @@ html.is-intro-active body {
 }
 
 /* ==========================================================================
-   MENU 3: DOKUMENTASI (PARALLAX MEDIA SHOWCASE & ASYMMETRIC GALLERY)
+   MENU 3: DOKUMENTASI (ASYMMETRIC PHOTO GALLERY)
    ========================================================================== */
-.video-showcase {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: var(--space-6);
-  padding: var(--space-5);
-  margin-bottom: var(--space-8);
-  align-items: center;
-  box-shadow: var(--shadow-card);
-}
-
-.video-player-frame {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-default);
-  background-color: #091122;
-}
-
-.video-player-frame video,
-.video-player-frame iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  display: block;
-  border: 0;
-}
-
-.video-source-box {
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-default);
-  display: grid;
-  gap: var(--space-3);
-}
-
-.upload-video-block {
-  display: grid;
-  gap: 6px;
-}
-
-.video-url-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
 .gallery-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -3056,7 +3011,6 @@ html.is-intro-active body {
   .hero-grid,
   .company-editorial-grid,
   .activity-overview-grid,
-  .video-showcase,
   .sectors-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3358,7 +3312,6 @@ html.is-intro-active body {
   .mobile-drawer,
   .toolbar-card,
   .pagination-bar,
-  .video-source-box,
   .gallery-toolbar,
   .upload-panel,
   .photo-card-footer,
@@ -3384,7 +3337,6 @@ html.is-intro-active body {
   .reveal-card,
   .student-card,
   .share-card,
-  .video-showcase,
   .photo-card,
   #activityListRoot tr,
   .chart-bar-fill {
@@ -3725,20 +3677,7 @@ html.is-intro-active body {
     page-break-inside: avoid !important;
   }
 
-  /* Dokumentasi Kegiatan (Video Showcase + Compact 2-Column Gallery) */
-  .video-showcase {
-    grid-template-columns: 1.15fr 0.85fr !important;
-    gap: 10px !important;
-    padding: 10px !important;
-    margin-bottom: 10px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .video-player-frame video::-webkit-media-controls {
-    display: none !important;
-  }
-
+  /* Dokumentasi Kegiatan (Compact 2-Column Photo Gallery) */
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;

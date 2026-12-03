@@ -1,6 +1,6 @@
 # Website Laporan Magang Kelurahan Bintaro (Versi React + Supabase)
 
-Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal Laporan Magang Industri (PKL) siswa XI RPL SMKN 20 Jakarta di **Kantor Kelurahan Bintaro** periode **1 Oktober – 30 November 2026**. Website ini memuat **88 aktivitas harian** (43 aktivitas Muhammad Rochimuloh di PTSP JAKEVO & web, 45 aktivitas Shabrina di Satpel Dukcapil & Dinas Sosial), galeri **11 foto + 1 video**, profil 2 siswa, dan sudah terhubung ke **Supabase** (database & penyimpanan gambar).
+Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal Laporan Magang Industri (PKL) siswa XI RPL SMKN 20 Jakarta di **Kantor Kelurahan Bintaro** periode **1 Oktober – 30 November 2026**. Website ini memuat **88 aktivitas harian** (43 aktivitas Muhammad Rochimuloh di PTSP JAKEVO & web, 45 aktivitas Shabrina di Satpel Dukcapil & Dinas Sosial), galeri **11 foto kegiatan** (dengan upload & ganti foto), profil 2 siswa, dan sudah terhubung ke **Supabase** (database & penyimpanan gambar).
 
 > **Penting untuk Pengumpulan Ujian Praktik SMKN 20 Jakarta:**  
 > Jika guru penguji mewajibkan source code **HTML5, CSS3, dan JavaScript murni** (tanpa React/Vite), gunakan folder sebelah [`../laporan-magang-bintaro-smkn20`](../laporan-magang-bintaro-smkn20/README.md). Fiturnya sudah disamakan (88 aktivitas lengkap, UI rapi, dan terhubung ke Supabase juga).
@@ -50,11 +50,11 @@ Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal La
   - `Navbar.tsx` (menu atas & menu HP) & `HeroSection.tsx` (bagian pembuka).
   - `CompanyProfileSection.tsx` (Menu 1: Biodata Kelurahan Bintaro).
   - `DailyActivitySection.tsx` & `ActivityDetailModal.tsx` (Menu 2: 88 Jurnal Harian, grafik SVG, kalender, & modal detail).
-  - `DocumentationSection.tsx`, `PhotoUploadPanel.tsx`, & `LightboxModal.tsx` (Menu 3: Galeri foto/video & upload foto).
+  - `DocumentationSection.tsx`, `PhotoUploadPanel.tsx`, & `LightboxModal.tsx` (Menu 3: Galeri foto kegiatan & upload foto).
   - `TeamSection.tsx` & `QrShareCard.tsx` (Menu 4: Profil 2 siswa & QR Code).
 - **`src/data/`** — Data cadangan lokal di browser (`reportData.ts` & `shabrinaJurnal.ts`) supaya website tetap tampil cepat walau internet mati.
 - **`src/lib/supabase.ts` & `src/hooks/useSupabaseReport.ts`** — Penghubung ke Supabase untuk membaca dan menyimpan data aktivitas maupun foto.
-- **`src/utils/mediaStore.ts` & `src/hooks/useLocalMedia.ts`** — Penyimpanan lokal browser (`IndexedDB`) untuk cadangan offline dan upload video dokumentasi (maks. 250 MB).
+- **`src/utils/mediaStore.ts` & `src/hooks/useLocalMedia.ts`** — Penyimpanan lokal browser (`IndexedDB`) untuk cadangan foto offline.
 - **`src/index.css`** — Seluruh aturan warna (tema terang & gelap), tata letak responsif, modal, dan format cetak A4 PDF (`@media print`).
 - **`supabase/migrations/`** — File SQL untuk membuat tabel database, aturan keamanan (RLS), dan bucket foto di Supabase.
 
@@ -68,4 +68,3 @@ Website ini adalah versi **React + TypeScript + Tailwind CSS v4** dari Portal La
    - **`site_images`** — Menyimpan URL **5 gambar utama** (foto gedung hero, logo Pemprov DKI, logo SMKN 20, foto profil Muhammad Rochimuloh, dan foto profil Shabrina).
    - **Bucket Storage `dokumentasi-media`** — Tempat menyimpan file gambar (maks. 25 MB/foto).
 2. Jika foto di Supabase gagal dimuat atau internet mati, fungsi `handleImageFallback` otomatis menampilkan file gambar cadangan dari folder `public/assets/images/`.
-3. Untuk **upload video dokumentasi**, file tetap disimpan langsung di browser (`IndexedDB`) karena ukurannya bisa mencapai 250 MB.

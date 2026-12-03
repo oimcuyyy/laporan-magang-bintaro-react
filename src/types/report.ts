@@ -113,14 +113,6 @@ export type SiteImageKey =
 
 export type SiteImagesMap = Partial<Record<SiteImageKey, string>>;
 
-export interface VideoDocInfo {
-  judul: string;
-  deskripsi: string;
-  fileLokal: string;
-  poster: string;
-  durasi: string;
-}
-
 export interface MagangData {
   instansi: InstansiProfile;
   siswa: SiswaProfile[];
@@ -130,5 +122,4 @@ export interface MagangData {
   };
   jurnal: JournalEntry[];
   dokumentasi: PhotoDocItem[];
-  video: VideoDocInfo;
 }

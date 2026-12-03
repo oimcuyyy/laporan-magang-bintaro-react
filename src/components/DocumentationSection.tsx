@@ -2,17 +2,10 @@ import { useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { RotateCcw, Upload } from 'lucide-react';
-import type { PhotoDocItem, VideoDocInfo } from '../types/report';
-import type { LocalVideoEntry } from '../hooks/useLocalMedia';
-import {
-  formatBytes,
-  validateMediaFile,
-  deriveTitleFromFileName,
-  type StoredPhotoRecord,
-  type StoredVideoRecord,
-} from '../utils/mediaStore';
-import { handleImageFallback, parseYoutubeEmbedUrl, prefersReducedMotion } from '../utils/format';
+import { Upload } from 'lucide-react';
+import type { PhotoDocItem } from '../types/report';
+import type { StoredPhotoRecord } from '../utils/mediaStore';
+import { handleImageFallback, prefersReducedMotion } from '../utils/format';
 import { PhotoUploadPanel } from './PhotoUploadPanel';
 
 const GALLERY_CATEGORIES = [
@@ -26,9 +19,7 @@ const GALLERY_CATEGORIES = [
 
 interface DocumentationSectionProps {
   basePhotos: PhotoDocItem[];
-  baseVideo: VideoDocInfo;
   effectiveItems: PhotoDocItem[];
-  uploadedVideo: LocalVideoEntry | null;
   localPhotoCount: number;
   isCloudStorage?: boolean;
   onAddPhotos: (records: StoredPhotoRecord[]) => Promise<{ count: number; allPersisted: boolean }>;
@@ -36,18 +27,12 @@ interface DocumentationSectionProps {
   onDeleteUploaded: (id: string) => Promise<void>;
   onRestoreSlot: (slotId: string) => Promise<void>;
   onResetAllPhotos: () => Promise<void>;
-  onUploadVideo: (
-    record: Omit<StoredVideoRecord, 'id'>
-  ) => Promise<{ persisted: boolean; record: StoredVideoRecord }>;
-  onResetVideo: () => Promise<void>;
   onOpenLightbox: (items: PhotoDocItem[], index: number, triggerEl?: HTMLElement | null) => void;
 }
 
 export function DocumentationSection({
   basePhotos,
-  baseVideo,
   effectiveItems,
-  uploadedVideo,
   localPhotoCount,
   isCloudStorage = false,
   onAddPhotos,
@@ -55,19 +40,11 @@ export function DocumentationSection({
   onDeleteUploaded,
   onRestoreSlot,
   onResetAllPhotos,
-  onUploadVideo,
-  onResetVideo,
   onOpenLightbox,
 }: DocumentationSectionProps) {
   const [galleryCategory, setGalleryCategory] = useState<string>('Semua');
   const [uploadPanelOpen, setUploadPanelOpen] = useState(false);
 
-  const [youtubeUrlInput, setYoutubeUrlInput] = useState('');
-  const [youtubeEmbedSrc, setYoutubeEmbedSrc] = useState<string | null>(null);
-  const [videoDragOver, setVideoDragOver] = useState(false);
-  const [videoStatus, setVideoStatus] = useState<{ text: string; isError: boolean } | null>(null);
-
-  const videoInputRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const galleryChangedRef = useRef(false);
 
@@ -129,62 +106,6 @@ export function DocumentationSection({
     { scope: galleryRef, dependencies: [galleryKey], revertOnUpdate: true }
   );
 
-  const handleVideoFiles = async (files: FileList | null) => {
-    if (!files || !files.length) return;
-    const file = files[0];
-    const check = validateMediaFile(file, 'video');
-    if (!check.ok) {
-      setVideoStatus({ text: check.error, isError: true });
-      return;
-    }
-
-    const res = await onUploadVideo({
-      blob: file,
-      fileName: file.name,
-      fileSize: file.size,
-      mimeType: file.type,
-      judul: deriveTitleFromFileName(file.name),
-      createdAt: Date.now(),
-    });
-    setYoutubeEmbedSrc(null);
-    setVideoStatus({
-      text: res.persisted
-        ? `Video "${file.name}" (${formatBytes(file.size)}) berhasil diunggah dan tersimpan di browser.`
-        : 'Video berhasil dimuat untuk sesi ini (penyimpanan browser dibatasi).',
-      isError: false,
-    });
-    if (videoInputRef.current) videoInputRef.current.value = '';
-  };
-
-  const applyYoutube = () => {
-    const embed = parseYoutubeEmbedUrl(youtubeUrlInput);
-    if (!embed) {
-      setVideoStatus({
-        text: 'Tautan YouTube tidak valid. Gunakan format https://www.youtube.com/watch?v=... atau youtu.be/...',
-        isError: true,
-      });
-      return;
-    }
-    setYoutubeEmbedSrc(embed);
-    setVideoStatus({ text: 'Memutar video dari tautan YouTube.', isError: false });
-  };
-
-  const handleResetVideo = async () => {
-    setYoutubeEmbedSrc(null);
-    setYoutubeUrlInput('');
-    await onResetVideo();
-    setVideoStatus({ text: 'Pemutar dikembalikan ke video dokumentasi bawaan.', isError: false });
-  };
-
-  const activeVideoBadge = uploadedVideo
-    ? `Video Unggahan (${formatBytes(uploadedVideo.record.fileSize)})`
-    : `Video Dokumentasi (${baseVideo.durasi})`;
-
-  const activeVideoTitle = uploadedVideo ? uploadedVideo.record.judul : baseVideo.judul;
-  const activeVideoDesc = uploadedVideo
-    ? `File lokal: ${uploadedVideo.record.fileName} — tersimpan di browser pada perangkat ini.`
-    : baseVideo.deskripsi;
-
   return (
     <section id="dokumentasi" className="section" aria-labelledby="headingDokumentasi">
       <div className="container">
@@ -193,151 +114,10 @@ export function DocumentationSection({
             Dokumentasi Kegiatan
           </h2>
           <p className="section-desc">
-            Galeri bukti pelaksanaan magang berupa 1 video highlight dan 11 foto kegiatan lengkap
-            dengan keterangan aktivitas.
+            Galeri dokumentasi foto pelaksanaan magang lengkap dengan filter kategori, keterangan
+            aktivitas, serta fitur tambah dan ganti foto kegiatan.
           </p>
         </header>
-
-        {/* Video Highlight Showcase */}
-        <article className="card video-showcase">
-          <div className="video-player-frame" id="videoFrameWrap">
-            {youtubeEmbedSrc ? (
-              <iframe
-                src={youtubeEmbedSrc}
-                title="Video Dokumentasi Magang YouTube"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            ) : uploadedVideo ? (
-              <video key={uploadedVideo.objectUrl} src={uploadedVideo.objectUrl} controls preload="metadata">
-                Browser Anda tidak mendukung pemutar video HTML5.
-              </video>
-            ) : (
-              <video id="localDocVideo" controls preload="metadata" poster={baseVideo.poster}>
-                <source src={baseVideo.fileLokal} type="video/mp4" />
-                Browser Anda tidak mendukung pemutar video HTML5.
-              </video>
-            )}
-          </div>
-
-          <div>
-            <span
-              className="unit-badge unit-kelurahan"
-              id="videoBadgeLabel"
-              style={{ marginBottom: '10px' }}
-            >
-              {activeVideoBadge}
-            </span>
-            <h3 className="card-title" id="videoTitle">
-              {activeVideoTitle}
-            </h3>
-            <p className="photo-desc" id="videoDesc">
-              {activeVideoDesc}
-            </p>
-
-            <div className="video-source-box">
-              <div className="upload-video-block">
-                <label className="field-label" htmlFor="videoFileInput">
-                  Upload Video Dokumentasi Langsung (.mp4 / .webm / .mov)
-                </label>
-                <div
-                  id="videoDropzone"
-                  className={`upload-dropzone upload-dropzone-compact${
-                    videoDragOver ? ' is-drag-over' : ''
-                  }`}
-                  tabIndex={0}
-                  role="button"
-                  aria-label="Pilih atau seret file video dokumentasi ke sini"
-                  onClick={() => videoInputRef.current?.click()}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      videoInputRef.current?.click();
-                    }
-                  }}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setVideoDragOver(true);
-                  }}
-                  onDragLeave={() => setVideoDragOver(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setVideoDragOver(false);
-                    if (e.dataTransfer?.files?.length) {
-                      void handleVideoFiles(e.dataTransfer.files);
-                    }
-                  }}
-                >
-                  <input
-                    ref={videoInputRef}
-                    id="videoFileInput"
-                    className="sr-only-file"
-                    type="file"
-                    accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogv,.mov"
-                    onClick={(e) => e.stopPropagation()}
-                    onChange={(e) => void handleVideoFiles(e.target.files)}
-                  />
-                  <Upload className="icon" aria-hidden="true" />
-                  <div className="upload-dropzone-copy">
-                    <strong>Pilih Video dari Perangkat</strong>
-                    <span>
-                      Seret &amp; lepas file video ke sini (maks. 250 MB, tersimpan otomatis di
-                      browser)
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="field-label" htmlFor="youtubeEmbedInput">
-                  Atau Putar Tautan Video YouTube
-                </label>
-                <div className="video-url-row">
-                  <input
-                    id="youtubeEmbedInput"
-                    className="search-input"
-                    style={{ paddingLeft: '12px', flex: '1 1 180px' }}
-                    type="url"
-                    placeholder="https://www.youtube.com/watch?v=..."
-                    value={youtubeUrlInput}
-                    onChange={(e) => setYoutubeUrlInput(e.target.value)}
-                  />
-                  <button
-                    id="applyYoutubeBtn"
-                    className="btn btn-secondary"
-                    type="button"
-                    onClick={applyYoutube}
-                  >
-                    Muat Video
-                  </button>
-                </div>
-              </div>
-
-              {videoStatus && (
-                <p
-                  id="videoSourceStatus"
-                  className={`upload-status${videoStatus.isError ? ' is-error' : ''}`}
-                  role="status"
-                  aria-live="polite"
-                >
-                  {videoStatus.text}
-                </p>
-              )}
-
-              {(uploadedVideo || youtubeEmbedSrc) && (
-                <button
-                  id="resetLocalVideoBtn"
-                  className="chip-btn"
-                  type="button"
-                  onClick={() => void handleResetVideo()}
-                >
-                  <RotateCcw className="icon icon-sm" aria-hidden="true" />
-                  <span>Kembali ke Video Bawaan (.mp4)</span>
-                </button>
-              )}
-            </div>
-          </div>
-        </article>
 
         {/* Category Filter Gallery */}
         <div className="gallery-toolbar">

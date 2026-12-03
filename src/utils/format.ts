@@ -20,27 +20,6 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
-/** Extract clean YouTube privacy-enhanced embed URL from youtube.com or youtu.be links. */
-export function parseYoutubeEmbedUrl(url: string): string | null {
-  try {
-    const parsed = new URL(url.trim());
-    if (parsed.hostname.includes('youtu.be')) {
-      const id = parsed.pathname.replace('/', '').trim();
-      return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
-    }
-    if (parsed.hostname.includes('youtube.com')) {
-      const id = parsed.searchParams.get('v');
-      if (id) return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
-      if (parsed.pathname.startsWith('/embed/')) {
-        return `https://www.youtube-nocookie.com${parsed.pathname}`;
-      }
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 /** Swap an image back to a bundled asset path once if a remote CDN URL fails offline. */
 export function handleImageFallback(
   event: SyntheticEvent<HTMLImageElement>,

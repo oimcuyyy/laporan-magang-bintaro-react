@@ -211,9 +211,9 @@ export function HeroSection({
           </div>
           <div className="metric-box">
             <span className="metric-value" id="statTotalMedia">
-              {totalPhotos} + 1
+              {totalPhotos}
             </span>
-            <span className="metric-label">Foto &amp; Video Bukti Kerja</span>
+            <span className="metric-label">Foto Dokumentasi Kerja</span>
           </div>
           <div className="metric-box">
             <span className="metric-value" data-count-target={2}>

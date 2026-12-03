@@ -1,24 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { PhotoDocItem, VideoDocInfo } from '../types/report';
+import type { PhotoDocItem } from '../types/report';
 import {
   clearAllUploadedPhotos,
-  clearVideoRecord,
   deletePhotoRecord,
   loadAllPhotoRecords,
-  loadVideoRecord,
   savePhotoRecord,
-  saveVideoRecord,
   type StoredPhotoRecord,
-  type StoredVideoRecord,
 } from '../utils/mediaStore';
 
 export interface LocalPhotoEntry {
   record: StoredPhotoRecord;
-  objectUrl: string;
-}
-
-export interface LocalVideoEntry {
-  record: StoredVideoRecord;
   objectUrl: string;
 }
 
@@ -31,11 +22,10 @@ function revokeUrlSafe(url: string | null | undefined) {
   }
 }
 
-/** Manages IndexedDB-backed local photo uploads, default-slot replacements, and local highlight video. */
-export function useLocalMedia(basePhotos: PhotoDocItem[], baseVideo: VideoDocInfo) {
+/** Manages IndexedDB-backed local photo uploads and default-slot replacements. */
+export function useLocalMedia(basePhotos: PhotoDocItem[]) {
   const [uploadedPhotos, setUploadedPhotos] = useState<LocalPhotoEntry[]>([]);
   const [photoOverrides, setPhotoOverrides] = useState<Record<string, LocalPhotoEntry>>({});
-  const [uploadedVideo, setUploadedVideo] = useState<LocalVideoEntry | null>(null);
 
   const urlsToRevokeRef = useRef<Set<string>>(new Set());
 
@@ -51,12 +41,12 @@ export function useLocalMedia(basePhotos: PhotoDocItem[], baseVideo: VideoDocInf
     revokeUrlSafe(url);
   }, []);
 
-  // Hydrate persisted media from IndexedDB on initial mount
+  // Hydrate persisted photos from IndexedDB on initial mount
   useEffect(() => {
     let active = true;
 
-    Promise.all([loadAllPhotoRecords(), loadVideoRecord()])
-      .then(([photoRows, videoRow]) => {
+    loadAllPhotoRecords()
+      .then((photoRows) => {
         if (!active) return;
 
         const nextAdded: LocalPhotoEntry[] = [];
@@ -73,13 +63,6 @@ export function useLocalMedia(basePhotos: PhotoDocItem[], baseVideo: VideoDocInf
 
         setUploadedPhotos(nextAdded);
         setPhotoOverrides(nextOverrides);
-
-        if (videoRow && videoRow.blob) {
-          setUploadedVideo({
-            record: videoRow,
-            objectUrl: trackUrl(videoRow.blob),
-          });
-        }
       })
       .catch(() => {
         // Ignore IndexedDB unavailability
@@ -201,33 +184,10 @@ export function useLocalMedia(basePhotos: PhotoDocItem[], baseVideo: VideoDocInf
     await clearAllUploadedPhotos();
   }, [releaseUrl]);
 
-  const uploadLocalVideo = useCallback(
-    async (record: Omit<StoredVideoRecord, 'id'>) => {
-      const res = await saveVideoRecord(record);
-      const nextUrl = trackUrl(record.blob);
-      setUploadedVideo((prev) => {
-        if (prev) releaseUrl(prev.objectUrl);
-        return { record: res.record, objectUrl: nextUrl };
-      });
-      return res;
-    },
-    [trackUrl, releaseUrl]
-  );
-
-  const resetLocalVideo = useCallback(async () => {
-    setUploadedVideo((prev) => {
-      if (prev) releaseUrl(prev.objectUrl);
-      return null;
-    });
-    await clearVideoRecord();
-  }, [releaseUrl]);
-
   return {
-    baseVideo,
     effectiveGalleryItems,
     uploadedPhotos,
     photoOverrides,
-    uploadedVideo,
     localPhotoCount: uploadedPhotos.length + Object.keys(photoOverrides).length,
     totalPhotoCount: basePhotos.length + uploadedPhotos.length,
     replaceDefaultSlot,
@@ -235,7 +195,5 @@ export function useLocalMedia(basePhotos: PhotoDocItem[], baseVideo: VideoDocInf
     deleteUploadedPhoto,
     restoreDefaultSlot,
     resetAllPhotos,
-    uploadLocalVideo,
-    resetLocalVideo,
   };
 }
